@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <title>Morgan Wallen | Official Website</title>
+    <link rel="stylesheet" type="text/css" media="all" href="https://morganwallen.com/wp-content/themes/mw25/style.css" />
+    <link href="https://morganwallen.com/wp-content/themes/mw25/mobile.css" rel="stylesheet" type="text/css">
+    <link href="https://morganwallen.com/wp-content/themes/mw25/socicon.css" rel="stylesheet" type="text/css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <style>
+        /* Custom Styles for Payment Modal, Support, and Clips Page */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow: auto;
+        }
+        .modal-content {
+            background-color: #111;
+            margin: 10% auto;
+            padding: 40px;
+            border: 1px solid #444;
+            width: 80%;
+            max-width: 600px;
+            color: white;
+            text-align: center;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .modal-content h2 { color: #fff; margin-bottom: 20px; }
+        .btc-address {
+            background: #222;
+            padding: 15px;
+            border: 1px dashed #f7931a;
+            word-break: break-all;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 1.2em;
+            color: #f7931a;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-btn:hover { color: #fff; }
+        
+        /* Support & Clips Page Styles */
+        #support-page, #clips-page {
+            display: none;
+            padding: 100px 20px;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #111;
+            padding: 50px;
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(247, 147, 26, 0.1);
+        }
+        .content-container h1 { font-size: 3em; margin-bottom: 30px; color: #fff; }
+        .content-container p { font-size: 1.3em; line-height: 1.6; margin-bottom: 25px; color: #ddd; }
+        .email-box {
+            background: #222;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid #444;
+        }
+        .email-link { color: #f7931a; text-decoration: none; font-weight: bold; font-size: 1.2em; }
+        
+        /* Video Gallery Styles */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .video-item {
+            background: #222;
+            padding: 15px;
+            border: 1px solid #444;
+        }
+        .video-item h3 { margin-bottom: 10px; font-size: 1.1em; }
+        .video-link-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #f7931a;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Fix for images */
+        #feature img, #about img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        
+        /* Buy Now Button Style */
+        .avail-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .avail-link:hover { background: #ccc; }
+
+        /* Support Button Style */
+        .support-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #f7931a;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 40px;
+            cursor: pointer;
+            font-size: 1.2em;
+            border-radius: 5px;
+        }
+        .support-btn:hover { background: #e68a17; }
+    </style>
+</head>
+
+<body class="home">
+    <div class="header-wrapper">
+        <header>
+            <div id="logo"><a href="#"><img src="https://morganwallen.com/wp-content/themes/mw25/images/logo.svg"></a></div>
+            <nav id="main">
+                <ul>
+                    <li><a href="#tour">Tour</a></li>
+                    <li><a href="javascript:void(0)" onclick="showClips()">Clips</a></li>
+                    <li><a href="#music">Music</a></li>
+                    <li><a href="javascript:void(0)" onclick="showSupport()" style="color: #f7931a; font-weight: bold;">Management Support</a></li>
+                    <li><a href="https://shop.morganwallen.com/" target="_blank">Store</a></li>
+                </ul>
+            </nav>
+            <div id="socials">
+                <ul>
+                    <li><a href="https://facebook.com/morgancwallen" target="_blank"><i class="socicon-facebook"></i></a></li>
+                    <li><a href="https://instagram.com/morganwallen" target="_blank"><i class="socicon-instagram"></i></a></li>
+                    <li><a href="https://tiktok.com/@morganwallen" target="_blank"><i class="socicon-tiktok"></i></a></li>
+                    <li><a href="https://twitter.com/morganwallen" target="_blank"><i class="socicon-twitter"></i></a></li>
+                </ul>
+            </div>
+        </header>
+    </div>
+
+    <div id="main-content">
+        <section id="feature">
+            <div id="container">
+                <div id="col-2">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663586202866/pLlybhebPZylwrvQ.jpg" alt="Morgan Wallen - I'm The Problem">
+                </div>
+                <div id="col-1">
+                    <div id="wordmark"><img src="https://morganwallen.com/wp-content/themes/mw25/images/mw-imtheproblem.png"></div>
+                    <div id="release-info">
+                        <div id="release-pre">New Album</div>
+                        <div id="release-date">Out Now</div>
+                    </div>
+                    <div id="release-btn"><a href="https://morganwallen.lnk.to/ImTheProblemAlbum" target="_blank">Listen Now</a></div>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </section>
+
+        <section id="avail-links">
+            <div id="container">
+                <h2 style="text-align:center; color:white; margin-bottom:30px; font-size:2em;">Official Fan & Membership Cards</h2>
+                <ul style="display:flex; justify-content:space-around; list-style:none; padding:0; flex-wrap:wrap;">
+                    <li style="width:30%; text-align:center; margin-bottom:20px; background:#111; padding:20px; border:1px solid #333;">
+                        <div id="avail-text" style="font-size:1.5em; color:white; margin-bottom:15px;">Fan Card</div>
+                        <p style="color:#aaa;">Exclusive access to fan-only content and early updates.</p>
+                        <hr style="border:0; border-top:1px solid #333; margin:15px 0;">
+                        <div class="avail-link" onclick="openPayment('Fan Card')">Buy Now</div>
+                    </li>
+                    <li style="width:30%; text-align:center; margin-bottom:20px; background:#111; padding:20px; border:1px solid #333;">
+                        <div id="avail-text" style="font-size:1.5em; color:white; margin-bottom:15px;">Membership Card</div>
+                        <p style="color:#aaa;">Full membership benefits including store discounts.</p>
+                        <hr style="border:0; border-top:1px solid #333; margin:15px 0;">
+                        <div class="avail-link" onclick="openPayment('Membership Card')">Buy Now</div>
+                    </li>
+                    <li style="width:30%; text-align:center; margin-bottom:20px; background:#111; padding:20px; border:1px solid #333;">
+                        <div id="avail-text" style="font-size:1.5em; color:white; margin-bottom:15px;">Meet & Greet Card</div>
+                        <p style="color:#aaa;">Special pass for backstage access and meet & greet events.</p>
+                        <hr style="border:0; border-top:1px solid #333; margin:15px 0;">
+                        <div class="avail-link" onclick="openPayment('Meet & Greet Card')">Buy Now</div>
+                    </li>
+                </ul>
+                
+                <!-- New Direct Support Button -->
+                <div style="text-align:center; margin-top:40px;">
+                    <p style="color:#aaa; font-size:1.1em;">Need help with your card or payment?</p>
+                    <div class="support-btn" onclick="showSupport()">Contact Management Support</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div id="container">
+                <div id="section-head"><span>About</span></div>
+                <div id="col-1">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663586202866/nextbdAdOwsKYixh.jpg" alt="Morgan Wallen About">
+                </div>
+                <div id="col-2">
+                    <p>Morgan Wallen sets the pace in, and beyond, country music – with <i>Billboard</i> calling him “one of the biggest stars in the music world right now.” With 21 No. 1 singles at Country radio, 19 <i>Billboard</i> Music Awards to-date, and more than 225 weeks spent atop <i>Billboard’s</i> Top Country Albums chart.</p>
+                    <p>Wallen donates a portion of every ticket sold to his Morgan Wallen Foundation — which supports programs for youth in the areas of sports and music.</p>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Clips Page Section -->
+    <section id="clips-page">
+        <div class="content-container">
+            <span class="close-btn" onclick="hideAllPages()">&times;</span>
+            <h1>Celebrity Music Videos</h1>
+            <p>Watch the latest clips and music videos from Morgan Wallen.</p>
+            
+            <div class="video-grid">
+                <div class="video-item">
+                    <h3>I Got Better</h3>
+                    <a href="https://share.google/4xPoVVTra5KiexTyR" target="_blank" class="video-link-btn">Watch on YouTube</a>
+                </div>
+                <div class="video-item">
+                    <h3>TN</h3>
+                    <a href="https://share.google/6mgVINltjzffXGY8l" target="_blank" class="video-link-btn">Watch on YouTube</a>
+                </div>
+                <div class="video-item">
+                    <h3>Last Night</h3>
+                    <a href="https://share.google/2Gufl7TAON3m2I6fN" target="_blank" class="video-link-btn">Watch on YouTube</a>
+                </div>
+                <div class="video-item">
+                    <h3>I'm The Problem</h3>
+                    <a href="https://share.google/Pp1Vv7QLuwF1LW1WI" target="_blank" class="video-link-btn">Watch on YouTube</a>
+                </div>
+                <div class="video-item">
+                    <h3>Smile</h3>
+                    <a href="https://share.google/p6puiouPPBAsCSrOI" target="_blank" class="video-link-btn">Watch on YouTube</a>
+                </div>
+            </div>
+            
+            <div class="avail-link" onclick="hideAllPages()" style="margin-top:30px;">Back to Home</div>
+        </div>
+    </section>
+
+    <!-- Support Page Section -->
+    <section id="support-page">
+        <div class="content-container">
+            <span class="close-btn" onclick="hideAllPages()">&times;</span>
+            <h1>Management Support</h1>
+            <p>We accept payments via Bitcoin and gift cards. If you need any assistance with your card, please contact our management team—they’ll be happy to help.</p>
+            <div class="email-box">
+                <p style="margin-bottom:10px; font-weight:bold;">Email 📧 Address:</p>
+                <a href="mailto:management27883@gmail.com" class="email-link">management27883@gmail.com</a>
+            </div>
+            <br><br>
+            <div class="avail-link" onclick="hideAllPages()" style="margin-top:30px;">Back to Home</div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Purchase Card</h2>
+            <p style="font-size:1.2em;">Make payment to get this card you want to purchase.</p>
+            <p>Please send the Bitcoin payment to the address below:</p>
+            <div class="btc-address">bc1qs4wueuj7y05xukflx2409d2ukxj47yf8s7m4l9</div>
+            <p style="color:#aaa; font-size:0.9em;">Once paid, please contact support with your transaction details.</p>
+            <div class="avail-link" onclick="closeModal()" style="margin-top:20px;">I Have Paid</div>
+        </div>
+    </div>
+
+    <footer>
+        <span style="font-family:Arial">©</span> 2026 Morgan Wallen. All rights reserved. | Website by: Stephen Craven
+    </footer>
+
+    <script>
+        function openPayment(cardName) {
+            document.getElementById('modalTitle').innerText = 'Purchase ' + cardName;
+            document.getElementById('paymentModal').style.display = 'block';
+        }
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+        function showSupport() {
+            hideAllPages();
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('support-page').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+        function showClips() {
+            hideAllPages();
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('clips-page').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+        function hideAllPages() {
+            document.getElementById('support-page').style.display = 'none';
+            document.getElementById('clips-page').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            var modal = document.getElementById('paymentModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
